@@ -1,31 +1,19 @@
-# Trailer Loading
+# HGV Trailer Loading & LIFO Pallet Allocation App
 
-A Flutter app for managing trailers, delivery stops, pallet status and loading
-layouts, tractor assignments, and historical records.
+A cross-platform mobile application built in **Flutter** and **Dart** with local **SQLite** persistence to manage Last-In, First-Out (LIFO) trailer bay allocation and undelivered-pallet tracking in multi-drop commercial haulage.
 
-## Fleet and history
+## Problem Solved
+In multi-drop pallet distribution networks, consignments must be loaded in strict reverse delivery order across trailer zones (Bulkhead, Belly, and Tail; Driver and Passenger sides). Misplaced pallets or unrecorded failed deliveries cause costly yard re-handling and compliance delays.
 
-From the trailer selection screen, open **Fleet & History** to add trailers,
-create or edit tractor registrations and statuses, assign tractor units, and
-manage pallets. Active pallets can be archived or deleted individually or in
-bulk. Trailer, pallet, and tractor records can be restored from the history
-view. Deleting removes a record from active use but preserves its history.
+## Core Features
+- **LIFO Bay Mapping:** Visualises trailer load placement by zone and side to support reverse-order multi-drop sequencing.
+- **Exception & Undelivered Tracking:** Logs refused or undelivered consignments and supports rapid load redistribution across active runs.
+- **Offline-First Local Storage:** Uses SQLite relational tables for deterministic state persistence in depots and yards without reliable mobile signal.
 
-Pallet history records each pallet's status and assigned trailer and tractor
-when it is created, reassigned, updated, archived, deleted, or restored.
-Existing databases are migrated and their current pallet records are retained
-in the history timeline.
+## Tech Stack & Engineering Approach
+- **Framework & Language:** Flutter, Dart (Visual Studio Code)
+- **Database:** SQLite
+- **Workflow:** Designed around real-world UK commercial transport operational rules and built through specification-driven AI-assisted development.
 
-## Tests
-
-Run all unit, SQLite persistence, migration, and UI user-flow tests with:
-
-```shell
-flutter test
-```
-
-The fleet management UI flows are tested in
-[`test/fleet_history_screen_test.dart`](test/fleet_history_screen_test.dart).
-
-For manual device testing, see the
-[user acceptance test scenarios](docs/user-acceptance-test-scenarios.md).
+## Acknowledgements
+Developed using specification-driven AI-assisted workflows in Visual Studio Code, with architectural guidance and code review from [Neil Avent](https://www.linkedin.com/in/neil-avent-a92854b1/), CTO at FleetCheck.
